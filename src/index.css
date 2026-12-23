@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #120E0B;
+  --color-ink-2: #1A1410;
+  --color-fg: #F3ECE3;
+  --color-muted: #AB9D8E;
+  --color-gold: #D08550;
+  --color-line: rgba(255,255,255,0.10);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--color-ink); color: var(--color-fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-gold); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+.display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+.wordmark { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.28em; }
+.hero-title { font-size: clamp(2.7rem, 8.5vw, 7rem); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@keyframes scrollcue { 0% { transform: translateY(0); opacity: 0 } 40% { opacity: 1 } 100% { transform: translateY(40px); opacity: 0 } }
+.scrollcue { animation: scrollcue 2.2s ease-in-out infinite; }
+@keyframes heroin { from { transform: scale(1.08) } to { transform: scale(1) } }
+.hero-img { animation: heroin 2.8s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .scrollcue, .hero-img { animation: none; }
+}
